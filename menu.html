@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Cards - Chai Junction</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireAuthAndInit('menu')">
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+        <div>
+          <h1 class="brand-title">CHAI JUNCTION</h1>
+          <p class="brand-subtitle"><i class="fa-solid fa-location-dot"></i> Gariyadhar, Gujarat | ID: <strong>#CJ-8892</strong></p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="menu.html" class="nav-link active">Menu Cards</a>
+        <a href="all-items.html" class="nav-link">1. Select Items (<span id="nav-cart-count">0</span>)</a>
+        <a href="bill.html" class="nav-link">2. Bill</a>
+        <a href="payment.html" class="nav-link nav-pay">3. Pay</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="about.html" class="nav-link">About</a>
+        <button class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
+      </nav>
+    </header>
+
+    <section class="grand-banner">
+      <div class="banner-overlay"></div>
+      <div class="banner-text">
+        <span class="banner-badge">🔥 Chai Junction Card Showcase</span>
+        <h2>Hot Kulhad Chai &amp; Fresh Snacks!</h2>
+        <p>Har card mein <strong>images/</strong> folder ki photo mapped hai aur <strong>Add</strong> se order mein jodein.</p>
+      </div>
+      <div class="banner-icon-box"><i class="fa-solid fa-mug-hot"></i></div>
+    </section>
+
+    <main class="page-main">
+      <div class="controls-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search tea, coffee, desserts, snacks, cold drinks, food..." oninput="renderMenuGridPage()">
+        </div>
+        <div class="category-chips" id="category-chips"></div>
+      </div>
+
+      <div class="card-showcase-grid" id="menu-grid"></div>
+
+      <div class="bottom-cta-bar">
+        <div>
+          <span>Selected Items: <strong id="menu-selected-summary">0 items (₹0.00)</strong></span>
+        </div>
+        <div class="cta-actions">
+          <a href="all-items.html" class="btn btn-outline">1. Select Items List</a>
+          <a href="bill.html" class="btn btn-primary">2. Open Bill <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span>Follow Chai Junction</span>
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

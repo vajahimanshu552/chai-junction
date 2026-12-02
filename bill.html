@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bill - Chai Junction</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireAuthAndInit('bill')">
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+        <div>
+          <h1 class="brand-title">CHAI JUNCTION</h1>
+          <p class="brand-subtitle"><i class="fa-solid fa-location-dot"></i> Gariyadhar, Gujarat | ID: <strong>#CJ-8892</strong></p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="menu.html" class="nav-link">Menu Cards</a>
+        <a href="all-items.html" class="nav-link">1. Select Items (<span id="nav-cart-count">0</span>)</a>
+        <span class="step-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        <span class="step-pill active">2. Bill</span>
+        <span class="step-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        <a href="payment.html" class="nav-link nav-pay">3. Pay</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="about.html" class="nav-link">About</a>
+        <button class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
+      </nav>
+    </header>
+
+    <main class="page-main two-col-grid">
+      <section class="panel-card">
+        <h2><i class="fa-solid fa-user"></i> Customer &amp; Order Details</h2>
+        <div class="form-group">
+          <label>Customer Name <span class="req-star">*</span></label>
+          <input type="text" id="bill-customer-name" placeholder="Enter customer name" oninput="saveCustomerName()">
+        </div>
+
+        <div class="form-group">
+          <label>Order Type</label>
+          <select id="bill-order-type" onchange="saveBillMeta()">
+            <option value="Dine-in">Dine-in</option>
+            <option value="Takeaway">Takeaway</option>
+            <option value="Delivery">Delivery</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Table No</label>
+          <select id="bill-table-select" onchange="saveBillMeta()">
+            <option value="Table 1">Table #1</option>
+            <option value="Table 2">Table #2</option>
+            <option value="Table 3">Table #3</option>
+            <option value="Table 4">Table #4</option>
+          </select>
+        </div>
+
+        <div class="closed-notice">
+          <i class="fa-solid fa-lock"></i> Is bill page par <strong>All Items</strong> option closed rakha gaya hai. Items badalne ke liye <strong>1. Select Items</strong> par jayein.
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2><i class="fa-solid fa-file-invoice"></i> Generated Bill Summary</h2>
+        <div class="bill-customer-preview">
+          <span>Customer: <strong id="bill-cust-display">Walk-in Customer</strong></span>
+        </div>
+
+        <div id="bill-items-list" class="payment-items-list"></div>
+
+        <div class="promo-box">
+          <input type="text" id="promo-input" placeholder="Promo (CHAI10, TEATIME)">
+          <button class="btn btn-dark" onclick="applyPromoCode()">Apply</button>
+        </div>
+        <div id="promo-message" class="promo-msg"></div>
+
+        <div class="summary-line"><span>Subtotal</span><span id="bill-subtotal">₹0.00</span></div>
+        <div class="summary-line text-success" id="bill-discount-row" style="display:none;"><span>Discount</span><span id="bill-discount">-₹0.00</span></div>
+        <div class="summary-line"><span>GST (5%)</span><span id="bill-gst">₹0.00</span></div>
+        <div class="summary-line total-line"><span>Net Bill Amount</span><span id="bill-grandtotal">₹0.00</span></div>
+
+        <button class="btn btn-primary full-width pay-confirm-btn" onclick="goToPaymentPage()">
+          Proceed to Pay Page <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Follow Chai Junction</span>
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Chai Junction</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body" onload="initLoginPage()">
+  <div class="login-card">
+    <div class="brand center-brand">
+      <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+      <div>
+        <h1 class="brand-title">CHAI JUNCTION</h1>
+        <p class="brand-subtitle"><i class="fa-solid fa-location-dot"></i> Gariyadhar, Gujarat | ID: <strong>#CJ-8892</strong></p>
+      </div>
+    </div>
+
+    <h2 class="login-heading">Staff / Member Login</h2>
+    <p class="login-sub">Pehle login karein, uske baad Menu / Select Items page open hoga.</p>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Username / Staff ID</label>
+        <input type="text" id="login-user" placeholder="e.g. staff01 or CJ-8892" required>
+      </div>
+      <div class="form-group">
+        <label>Password / PIN</label>
+        <input type="password" id="login-pass" placeholder="Enter password" required>
+      </div>
+      <button type="submit" class="btn btn-primary full-width">
+        Login &amp; Open Menu <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Items - Chai Junction</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireAuthAndInit('all-items')">
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+        <div>
+          <h1 class="brand-title">CHAI JUNCTION</h1>
+          <p class="brand-subtitle"><i class="fa-solid fa-location-dot"></i> Gariyadhar, Gujarat | ID: <strong>#CJ-8892</strong></p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="menu.html" class="nav-link">Menu Cards</a>
+        <span class="step-pill active">1. Select Items (<span id="nav-cart-count">0</span>)</span>
+        <span class="step-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        <a href="bill.html" class="nav-link">2. Bill</a>
+        <span class="step-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        <a href="payment.html" class="nav-link nav-pay">3. Pay</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="about.html" class="nav-link">About</a>
+        <button class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
+      </nav>
+    </header>
+
+    <section class="grand-banner">
+      <div class="banner-overlay"></div>
+      <div class="banner-text">
+        <span class="banner-badge">🔥 Step 1: Item Selection</span>
+        <h2>Hot Kulhad Chai &amp; Fresh Snacks!</h2>
+        <p>Items select karein ya quantity set karein, phir <strong>Next: Bill Page</strong> par jayein.</p>
+      </div>
+      <div class="banner-icon-box"><i class="fa-solid fa-mug-hot"></i></div>
+    </section>
+
+    <main class="page-main">
+      <div class="controls-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search tea, coffee, snacks, food..." oninput="renderAllItemsSelectionPage()">
+        </div>
+        <div class="category-chips" id="category-chips"></div>
+      </div>
+
+      <div class="page-head-row">
+        <div>
+          <h2>All Items Selection (<span id="total-menu-count">20</span> Items)</h2>
+          <p class="muted-text">Tea (3), Coffee (2), Desserts (4), Snacks (4), Cold Drinks (3), Food (4)</p>
+        </div>
+        <button class="btn btn-outline" onclick="clearAllSelectedItems()">Clear Selection</button>
+      </div>
+
+      <div class="all-items-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Select</th>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Line Total</th>
+            </tr>
+          </thead>
+          <tbody id="all-items-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="bottom-cta-bar">
+        <div>
+          <span>Selected Qty: <strong id="all-items-count">0</strong></span>
+          <span class="divider-dot">•</span>
+          <span>Subtotal: <strong id="all-items-subtotal">₹0.00</strong></span>
+        </div>
+        <button class="btn btn-primary" onclick="goToBillPage()">
+          Next: Open Bill Page <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span>Follow Chai Junction</span>
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

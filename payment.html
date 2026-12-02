@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay - Chai Junction</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireAuthAndInit('payment')">
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+        <div>
+          <h1 class="brand-title">CHAI JUNCTION</h1>
+          <p class="brand-subtitle"><i class="fa-solid fa-location-dot"></i> Gariyadhar, Gujarat | ID: <strong>#CJ-8892</strong></p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="menu.html" class="nav-link">Menu Cards</a>
+        <a href="all-items.html" class="nav-link">1. Select Items (<span id="nav-cart-count">0</span>)</a>
+        <a href="bill.html" class="nav-link">2. Bill</a>
+        <span class="step-pill active nav-pay-pill">3. Pay</span>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="about.html" class="nav-link">About</a>
+        <button class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
+      </nav>
+    </header>
+
+    <main class="page-main two-col-grid">
+      <section class="panel-card">
+        <h2><i class="fa-solid fa-receipt"></i> Final Bill Summary</h2>
+        <div class="bill-customer-preview">
+          <span>Customer: <strong id="pay-cust-display">Walk-in Customer</strong></span>
+        </div>
+        <div id="payment-items-list" class="payment-items-list"></div>
+
+        <div class="summary-line"><span>Subtotal</span><span id="pay-subtotal">₹0.00</span></div>
+        <div class="summary-line text-success" id="pay-discount-row" style="display:none;"><span>Discount</span><span id="pay-discount">-₹0.00</span></div>
+        <div class="summary-line"><span>GST (5%)</span><span id="pay-gst">₹0.00</span></div>
+        <div class="summary-line total-line"><span>Total Payable</span><span id="pay-grandtotal">₹0.00</span></div>
+      </section>
+
+      <section class="panel-card">
+        <h2><i class="fa-solid fa-wallet"></i> Pay Now</h2>
+
+        <div class="payment-tabs">
+          <button class="pay-tab active" data-method="upi" onclick="switchPaymentTab('upi')"><i class="fa-solid fa-qrcode"></i> Online UPI</button>
+          <button class="pay-tab" data-method="cash" onclick="switchPaymentTab('cash')"><i class="fa-solid fa-money-bill-wave"></i> Cash</button>
+          <button class="pay-tab" data-method="card" onclick="switchPaymentTab('card')"><i class="fa-solid fa-credit-card"></i> Card</button>
+        </div>
+
+        <div class="pay-panel active" id="pay-panel-upi">
+          <div class="upi-container">
+            <div class="qr-box">
+              <i class="fa-solid fa-qrcode qr-placeholder-icon"></i>
+              <span class="qr-label">UPI ID: chaijunction@upi | GPay / PhonePe / Paytm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pay-panel" id="pay-panel-cash">
+          <div class="form-group">
+            <label>Cash Received (₹)</label>
+            <input type="number" id="cash-given-input" placeholder="Amount given by customer" oninput="updateCashReturn()">
+          </div>
+          <div class="quick-cash-chips">
+            <button type="button" class="btn-chip" onclick="setQuickCashAmount(50)">₹50</button>
+            <button type="button" class="btn-chip" onclick="setQuickCashAmount(100)">₹100</button>
+            <button type="button" class="btn-chip" onclick="setQuickCashAmount(200)">₹200</button>
+            <button type="button" class="btn-chip" onclick="setQuickCashAmount(500)">₹500</button>
+          </div>
+          <div class="change-due-box">
+            <span>Change to Return:</span>
+            <strong id="cash-return-val">₹0.00</strong>
+          </div>
+        </div>
+
+        <div class="pay-panel" id="pay-panel-card">
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="4532 •••• •••• 8921">
+          </div>
+        </div>
+
+        <button class="btn btn-primary full-width pay-confirm-btn" id="confirm-payment-btn" onclick="completePaymentBill()">
+          Pay Now &amp; Generate Receipt
+        </button>
+
+        <div id="receipt-box" class="receipt-paper" style="display:none; margin-top:20px;">
+          <div class="receipt-header">
+            <h2>CHAI JUNCTION</h2>
+            <p>Gariyadhar, Gujarat (#CJ-8892)</p>
+            <hr class="receipt-divider">
+            <div class="receipt-meta"><span>Date: <strong id="r-date">--</strong></span><span>Order: <strong id="r-id">#0000</strong></span></div>
+            <div class="receipt-meta"><span>Customer: <strong id="r-customer">Walk-in Customer</strong></span><span>Mode: <strong id="r-mode">UPI</strong></span></div>
+            <div class="receipt-meta"><span>Order Mode: <strong id="r-booking">Dine-in</strong></span></div>
+          </div>
+          <hr class="receipt-divider">
+          <div id="r-items"></div>
+          <hr class="receipt-divider">
+          <div class="r-line total"><span>Paid Total:</span><span id="r-total">₹0.00</span></div>
+          <div class="receipt-footer">
+            <p>Thank you for visiting Chai Junction!</p>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="window.print()">Print Receipt</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Follow Chai Junction</span>
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
